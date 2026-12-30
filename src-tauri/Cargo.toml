@@ -1,0 +1,37 @@
+[package]
+name = "musicmap-player"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "musicmap_player_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+mpp-core = { path = "../crates/core" }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rodio = { version = "0.23", default-features = false, features = ["playback", "symphonia-all"] }
+lofty = "0.22"
+walkdir = "2"
+rusqlite = { version = "0.32", features = ["bundled"] }
+reqwest = { version = "0.12", features = ["json", "blocking", "rustls-tls"], default-features = false }
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+uuid = { version = "1", features = ["v4"] }
+rfd = "0.15"
+md-5 = "0.10"
+sha1 = "0.10"
+percent-encoding = "2"
+window-vibrancy = "0.5"
+
+[dev-dependencies]
+tempfile = "3"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
